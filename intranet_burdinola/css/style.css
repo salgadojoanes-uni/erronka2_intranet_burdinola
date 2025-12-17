@@ -1,0 +1,249 @@
+:root{
+    --bg-1: #0b1220;
+    --bg-2: #111827;
+    --kaxa: #0f172a;
+    --ertz: #253046;
+    --testua: #e5e7eb;
+    --bigun: #9ca3af;
+    --azentu: #f59e0b;
+    --arrisku: #ef4444;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--testua);
+
+    background: radial-gradient(1200px 600px at 20% 10%, #1f2937 0%, var(--bg-1) 45%, #050812 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================
+   Sarbide orriak (Login/Erregistroa)
+   ========================= */
+.sarbide-orria{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 12px;
+}
+
+/* =========================
+   Edukiaren egitura
+   ========================= */
+.orria{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   Goiburua (hasiera.php)
+   ========================= */
+.goiburua{
+    border-bottom: 1px solid var(--ertz);
+    background: rgba(0,0,0,0.22);
+    backdrop-filter: blur(6px);
+}
+
+.goiburua__barrua{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.goiburua__ezkerra{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.goiburua__logoa{
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--ertz);
+    background: rgba(255,255,255,0.04);
+    display: block;
+}
+
+.goiburua__izenburua{
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 0.2px;
+}
+
+.goiburua__azpititulu{
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--bigun);
+}
+
+/* =========================
+   Hasierako edukia
+   ========================= */
+.edukia{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 22px 16px 34px;
+    width: 100%;
+}
+
+/* “kaxa” nagusia (hasieran) */
+.panela{
+    border: 1px solid var(--ertz);
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+    padding: 18px;
+}
+
+/* Botoien saretxoa */
+.botoi-sarea{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+@media (min-width: 700px){
+    .botoi-sarea{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =========================
+   Login/Register txartela
+   ========================= */
+/* Alias: .txartela == .card */
+.txartela, .card{
+    width: 360px;
+    margin: auto;
+    padding: 34px 32px;
+    text-align: center;
+
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid var(--ertz);
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+    backdrop-filter: blur(6px);
+    position: relative;
+}
+
+.txartela::before, .card::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 14px;
+    right: 14px;
+    height: 4px;
+    border-radius: 0 0 10px 10px;
+    background: linear-gradient(90deg, transparent, var(--azentu), transparent);
+    opacity: 0.9;
+}
+
+/* Alias: .logoa == .logo */
+.logoa, .logo{
+    width: 76px;
+    height: 76px;
+    margin: 8px auto 10px;
+    display: block;
+    border-radius: 16px;
+    border: 1px solid var(--ertz);
+    background: rgba(255,255,255,0.04);
+}
+
+/* Izenburua */
+.izenburua, .title{
+    margin: 6px 0 18px;
+    color: var(--testua);
+    letter-spacing: 0.2px;
+}
+
+/* Alias: .sarrera == .input */
+.sarrera, .input{
+    width: 100%;
+    padding: 12px 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid var(--ertz);
+    background: rgba(0,0,0,0.22);
+    color: var(--testua);
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.sarrera::placeholder, .input::placeholder{
+    color: rgba(229,231,235,0.55);
+}
+
+.sarrera:focus, .input:focus{
+    outline: none;
+    border-color: rgba(245,158,11,0.9);
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.18);
+}
+
+/* Alias: .botoia == .btn */
+.botoia, .btn{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(245,158,11,0.35);
+    border-radius: 10px;
+
+    background: linear-gradient(180deg, rgba(245,158,11,1), rgba(217,119,6,1));
+    color: #0b1220;
+
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+}
+
+.botoia:hover, .btn:hover{
+    filter: brightness(1.03);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+    transform: translateY(-1px);
+}
+
+.botoia:active, .btn:active{ transform: translateY(0px); }
+
+/* Alias: .botoia--esteka == .link-btn */
+.botoia--esteka, .link-btn{
+    display: block;
+    text-align: center;
+}
+
+/* Alias: .botoia--gorria == .link-btn-red */
+.botoia--gorria, .link-btn-red{
+    display: block;
+    text-align: center;
+    background: var(--arrisku);
+    border-color: rgba(239,68,68,0.35);
+    color: #0b1220;
+}
+
+/* Testu txikiak */
+.testu-txikia, .text-small{
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--bigun);
+}
+
+.testu-txikia a, .text-small a{
+    color: rgba(245,158,11,0.95);
+    text-decoration: none;
+}
+
+.testu-txikia a:hover, .text-small a:hover{
+    text-decoration: underline;
+}
